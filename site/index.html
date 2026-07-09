@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu - Lito Coffee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#dec1ac",
+                      "on-error-container": "#93000a",
+                      "background": "#fbf9f5",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#466a5b",
+                      "tertiary-container": "#602c17",
+                      "surface-tint": "#705a49",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#28180b",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#380d00",
+                      "surface-dim": "#dbdad6",
+                      "on-background": "#1b1c1a",
+                      "on-surface": "#1b1c1a",
+                      "surface-container": "#efeeea",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#2a4d40",
+                      "secondary-fixed-dim": "#a8cfbd",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f5f3ef",
+                      "on-primary-container": "#bba08c",
+                      "tertiary": "#451705",
+                      "secondary-fixed": "#c4ebd9",
+                      "on-surface-variant": "#4e453e",
+                      "on-primary-fixed-variant": "#574333",
+                      "on-tertiary-fixed-variant": "#6f3722",
+                      "outline-variant": "#d2c4bb",
+                      "surface-container-highest": "#e4e2de",
+                      "on-secondary-fixed": "#002116",
+                      "primary-container": "#4a3728",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fbf9f5",
+                      "primary": "#322214",
+                      "inverse-on-surface": "#f2f0ed",
+                      "secondary": "#426657",
+                      "inverse-primary": "#dec1ac",
+                      "secondary-container": "#c1e8d6",
+                      "outline": "#80756d",
+                      "surface-container-high": "#eae8e4",
+                      "inverse-surface": "#30312e",
+                      "on-tertiary-container": "#de9377",
+                      "tertiary-fixed-dim": "#ffb59b",
+                      "surface-variant": "#e4e2de",
+                      "surface": "#fbf9f5",
+                      "error-container": "#ffdad6",
+                      "primary-fixed": "#fbddc7",
+                      "tertiary-fixed": "#ffdbcf"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "lg": "24px",
+                      "xxl": "64px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "container-padding": "24px",
+                      "unit": "4px",
+                      "xs": "4px",
+                      "xl": "40px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "\"Source Serif 4\""
+                      ],
+                      "headline-md": [
+                              "\"Source Serif 4\""
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg-mobile": [
+                              "\"Source Serif 4\""
+                      ],
+                      "label-sm": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Subtle fade-in animation for scroll */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ambient shadow utility */
+        .shadow-ambient {
+            box-shadow: 0 10px 40px -10px rgba(74, 55, 40, 0.05);
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar (Web) -->
+<header class="bg-background/90 dark:bg-background/90 docked full-width top-0 sticky bg-background/80 backdrop-blur-md flat no shadows z-50 hidden md:block">
+<div class="flex justify-between items-center w-full px-container-padding max-w-7xl mx-auto h-20">
+<nav class="flex gap-lg">
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors hover:text-secondary dark:hover:text-secondary-fixed-dim transition-all duration-300" href="home.html">Home</a>
+<a class="text-primary font-bold border-b-2 border-secondary pb-1 hover:text-secondary dark:hover:text-secondary-fixed-dim transition-all duration-300" href="index.html">Menu</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors hover:text-secondary dark:hover:text-secondary-fixed-dim transition-all duration-300" href="story.html">Story</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors hover:text-secondary dark:hover:text-secondary-fixed-dim transition-all duration-300" href="location.html">Location</a>
+</nav>
+<div class="font-body-lg font-bold text-3xl md:text-4xl text-primary dark:text-primary-fixed-dim tracking-widest ml-auto mr-16">Lito coffee</div>
+<div class="flex gap-sm text-primary dark:text-primary-fixed-dim">
+<button aria-label="shopping_bag" class="hover:text-secondary transition-colors p-2">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Mobile) -->
+<nav class="fixed inset-y-0 left-0 z-50 flex flex-col p-lg md:hidden bg-surface-container-low dark:bg-inverse-surface docked full-height left-0 w-72 bg-surface-container-low dark:bg-surface-container shadow-sm border-r border-outline-variant/20 transform -translate-x-full transition-transform duration-300" id="mobileNav">
+<div class="flex justify-between items-center mb-xxl">
+<div>
+<h1 class="font-body-lg font-bold text-3xl text-primary dark:text-primary-fixed-dim tracking-widest">Lito coffee</h1>
+<p class="text-on-surface-variant font-label-sm text-label-sm mt-1">六甲で過ごす、日常のごほうび</p>
+</div>
+<button class="p-2 text-on-surface-variant" id="closeNavBtn">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-sm">
+<a class="flex items-center gap-md text-on-surface-variant px-4 py-3 hover:bg-surface-variant/50 hover:bg-surface-variant/50 transition-colors rounded-lg font-label-sm text-label-sm" href="home.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 hover:bg-surface-variant/50 transition-colors Active: translate-x-1 duration-200 font-label-sm text-label-sm" href="index.html">
+<span class="material-symbols-outlined" data-icon="coffee_maker">coffee_maker</span>
+                Menu
+            </a>
+<a class="flex items-center gap-md text-on-surface-variant px-4 py-3 hover:bg-surface-variant/50 hover:bg-surface-variant/50 transition-colors rounded-lg font-label-sm text-label-sm" href="story.html">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+                Our Story
+            </a>
+<a class="flex items-center gap-md text-on-surface-variant px-4 py-3 hover:bg-surface-variant/50 hover:bg-surface-variant/50 transition-colors rounded-lg font-label-sm text-label-sm" href="location.html">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+                Visit Us
+            </a>
+</div>
+</nav>
+<!-- Mobile Header Trigger -->
+<div class="md:hidden flex justify-between items-center w-full px-container-padding h-20 bg-background/90 sticky top-0 z-40 backdrop-blur-md">
+<button class="p-2 text-on-surface-variant -ml-2" id="openNavBtn">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-body-lg font-bold text-3xl text-primary tracking-widest">Lito coffee</div>
+<button aria-label="shopping_bag" class="text-primary p-2 -mr-2">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-container-padding py-xxl flex flex-col gap-xxl">
+<!-- Page Header -->
+<section class="text-center max-w-2xl mx-auto fade-up mt-lg">
+<h1 class="font-display-lg-mobile md:font-display-lg text-primary mb-md">Our Menu</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-balance">一杯一杯の物語を引き出すために選び抜いた豆と、日々の小さな休息に寄り添う季節のお菓子をご用意しています。</p>
+</section>
+<!-- Coffee Selection (Bento-style layout) -->
+<section class="flex flex-col gap-xl fade-up mt-xxl">
+<div class="flex flex-col md:flex-row justify-between items-end border-b border-surface-dim pb-sm gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Coffee Selection</h2>
+<p class="text-on-surface-variant mt-1">物語を語れる一杯。</p>
+</div>
+<div class="flex gap-2 font-label-sm text-label-sm text-secondary">
+<span class="bg-surface-container px-3 py-1 rounded-full">Pour Over</span>
+<span class="bg-surface-container px-3 py-1 rounded-full">Espresso</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Featured Bean (Large Card) -->
+<article class="md:col-span-8 bg-surface-container-low rounded-xl p-lg flex flex-col md:flex-row gap-lg shadow-ambient group hover:-translate-y-1 transition-transform duration-300">
+<div class="w-full md:w-2/5 aspect-square rounded-lg overflow-hidden shrink-0 relative">
+<img class="w-full h-full object-contain bg-surface-container-low p-6" data-alt="A close-up, high-quality photograph of freshly roasted light brown coffee beans resting in a matte ceramic bowl on a light oak wooden table. The lighting is soft and natural, resembling gentle morning sunlight streaming through a window. The aesthetic is clean, soft minimalist, and tactile, using a warm palette of creamy whites, beige, and natural wood tones. The mood is calm and inviting." src="images/logo.png"/>
+<div class="absolute top-3 left-3 bg-background/90 backdrop-blur-sm px-3 py-1 rounded-full font-label-sm text-label-sm text-primary flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="auto_awesome">auto_awesome</span>
+                            Seasonal Highlight
+                        </div>
+</div>
+<div class="flex flex-col justify-center flex-grow">
+<div class="flex gap-2 mb-3">
+<span class="bg-surface px-3 py-1 rounded-full font-label-sm text-label-sm text-primary border border-outline-variant/30">Ethiopia Yirgacheffe</span>
+<span class="bg-surface px-3 py-1 rounded-full font-label-sm text-label-sm text-primary border border-outline-variant/30">Light Roast</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Morning Dew Blend</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">紅茶のような繊細な口当たりに、華やかな花の香りと爽やかな後味が続きます。静かに自分と向き合う朝にぴったりの一杯です。</p>
+<div class="flex gap-2 mt-auto">
+<span class="bg-secondary-container/50 text-on-secondary-container px-2 py-1 rounded text-xs">Jasmine</span>
+<span class="bg-secondary-container/50 text-on-secondary-container px-2 py-1 rounded text-xs">Bergamot</span>
+<span class="bg-secondary-container/50 text-on-secondary-container px-2 py-1 rounded text-xs">Peach</span>
+</div>
+</div>
+</article>
+<!-- Standard Beans (Stacked Cards) -->
+<div class="md:col-span-4 flex flex-col gap-lg">
+<article class="bg-surface-container-low rounded-xl p-lg flex flex-col justify-between h-full shadow-ambient hover:-translate-y-1 transition-transform duration-300">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Rokko Classic</h3>
+<span class="bg-surface px-2 py-1 rounded font-label-sm text-label-sm text-primary border border-outline-variant/30">Dark Roast</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">当店自慢のハウスブレンド。深く、ほっとする味わいで、驚くほど滑らか。毎日安心して飲める一杯を目指しました。</p>
+</div>
+<div class="flex gap-2">
+<span class="bg-secondary-container/50 text-on-secondary-container px-2 py-1 rounded text-xs">Dark Chocolate</span>
+<span class="bg-secondary-container/50 text-on-secondary-container px-2 py-1 rounded text-xs">Roasted Almond</span>
+</div>
+</article>
+<article class="bg-surface-container-low rounded-xl p-lg flex flex-col justify-between h-full shadow-ambient hover:-translate-y-1 transition-transform duration-300">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Guatemala Antigua</h3>
+<span class="bg-surface px-2 py-1 rounded font-label-sm text-label-sm text-primary border border-outline-variant/30">Medium Roast</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">バランスの良い味わいに、りんごを思わせる心地よい酸味とすっきりとした甘い後味が特徴です。</p>
+</div>
+<div class="flex gap-2">
+<span class="bg-secondary-container/50 text-on-secondary-container px-2 py-1 rounded text-xs">Red Apple</span>
+<span class="bg-secondary-container/50 text-on-secondary-container px-2 py-1 rounded text-xs">Caramel</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Food & Sweets (Gallery Layout) -->
+<section class="flex flex-col gap-xl fade-up mt-xxl">
+<div class="flex flex-col md:flex-row justify-between items-end border-b border-surface-dim pb-sm gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Food &amp; Sweets</h2>
+<p class="text-on-surface-variant mt-1">季節の"ときめき" — 来るたびの小さな発見。</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Sweet Item -->
+<article class="group cursor-pointer">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-3 relative">
+<img class="w-full h-full object-contain bg-surface-container-low p-6" data-alt="A slice of delicate lemon pound cake on a matte textured beige ceramic plate. A silver fork rests beside it on a light wooden table. Soft, diffused daylight highlights the moist texture of the cake and the subtle glaze on top. The aesthetic is warm, inviting, and soft minimalist, emphasizing natural textures and 'Yohaku' (whitespace). The background is a clean, creamy white." src="images/logo.png"/>
+</div>
+<h3 class="font-headline-md text-[20px] font-medium text-primary mb-1">Weekend Lemon Cake</h3>
+<p class="font-body-md text-on-surface-variant line-clamp-2">毎朝焼き上げる一品。爽やかなレモングレーズが、リッチでバターの効いた生地と絶妙に合います。</p>
+</article>
+<!-- Savory Item -->
+<article class="group cursor-pointer">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-3 relative">
+<img class="w-full h-full object-contain bg-surface-container-low p-6" data-alt="A thick slice of artisanal sourdough toast topped with creamy butter and a sprinkle of sea salt, served on a warm-toned ceramic plate. A small cup of black coffee sits in the blurred background. The setting is a bright, airy cafe table made of light oak. The style is highly tactile, soft minimalist, and cozy, using a color palette of warm beige, deep coffee brown, and cream." src="images/logo.png"/>
+</div>
+<h3 class="font-headline-md text-[20px] font-medium text-primary mb-1">Thick-Cut Butter Toast</h3>
+<p class="font-body-md text-on-surface-variant line-clamp-2">六甲の提携ベーカリーから仕入れています。シンプルで心地よく、ダークローストとの相性も抜群です。</p>
+</article>
+<!-- Seasonal Item -->
+<article class="group cursor-pointer">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-3 relative bg-surface-container flex items-center justify-center">
+<div class="text-center p-lg">
+<span class="material-symbols-outlined text-outline text-[48px] mb-2" data-icon="cookie">cookie</span>
+<h3 class="font-headline-md text-[20px] font-medium text-primary mb-1">Seasonal Baked Goods</h3>
+<p class="font-body-md text-on-surface-variant">本日のスコーンやクッキーの入れ替わりについては、スタッフにお気軽にお尋ねください。</p>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Everyday Prices (Clean List) -->
+<section class="max-w-3xl mx-auto w-full fade-up mt-xxl mb-xl">
+<div class="text-center mb-xl">
+<h2 class="font-headline-md text-headline-md text-primary">Everyday Pricing</h2>
+<p class="text-on-surface-variant mt-2">毎日使える、手頃な価格で確かな品質を。</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-lg md:p-xl shadow-ambient">
+<ul class="flex flex-col gap-2">
+<li class="flex justify-between items-center py-3 border-b border-surface-dim/50 last:border-0">
+<span class="font-body-lg text-primary">Hand Drip Coffee</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">¥ 550</span>
+</li>
+<li class="flex justify-between items-center py-3 border-b border-surface-dim/50 last:border-0">
+<span class="font-body-lg text-primary">Cafe Latte</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">¥ 600</span>
+</li>
+<li class="flex justify-between items-center py-3 border-b border-surface-dim/50 last:border-0">
+<span class="font-body-lg text-primary">Espresso</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">¥ 450</span>
+</li>
+<li class="flex justify-between items-center py-3 border-b border-surface-dim/50 last:border-0">
+<span class="font-body-lg text-primary">Cold Brew <span class="text-xs text-secondary ml-2">Seasonal</span></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">¥ 600</span>
+</li>
+<li class="flex justify-between items-center py-3 border-b border-surface-dim/50 last:border-0 pt-6 mt-2 border-t border-surface-dim">
+<span class="font-body-lg text-primary">Coffee Bean <span class="text-xs text-on-surface-variant ml-2">(100g)</span></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">from ¥ 850</span>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-surface-container full-width flat no shadows bg-surface-container-highest dark:bg-surface-container mt-auto">
+<div class="w-full py-xl px-container-padding flex flex-col md:flex-row justify-between items-center gap-lg max-w-7xl mx-auto">
+<div class="font-body-lg font-bold text-3xl text-primary dark:text-primary-fixed-dim text-center md:text-left tracking-widest">Lito coffee</div>
+<nav class="flex flex-wrap justify-center gap-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:text-secondary transition-colors hover: underline decoration-secondary decoration-2 underline-offset-4" href="home.html">Home</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:text-secondary transition-colors hover: underline decoration-secondary decoration-2 underline-offset-4" href="story.html">Story</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:text-secondary transition-colors hover: underline decoration-secondary decoration-2 underline-offset-4" href="location.html">Location</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:text-secondary transition-colors hover: underline decoration-secondary decoration-2 underline-offset-4" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+</nav>
+<div class="font-body-md text-body-md text-primary dark:text-primary-fixed-dim text-center md:text-right opacity-80">
+                © 2024 Lito Coffee. 六甲で、あなたの居場所に。
+            </div>
+</div>
+</footer>
+<script>
+        // Simple Intersection Observer for fade-up animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            document.querySelectorAll('.fade-up').forEach((el) => {
+                observer.observe(el);
+            });
+
+            // Mobile Nav Toggle
+            const openBtn = document.getElementById('openNavBtn');
+            const closeBtn = document.getElementById('closeNavBtn');
+            const mobileNav = document.getElementById('mobileNav');
+
+            if(openBtn && closeBtn && mobileNav) {
+                openBtn.addEventListener('click', () => {
+                    mobileNav.classList.remove('-translate-x-full');
+                });
+                closeBtn.addEventListener('click', () => {
+                    mobileNav.classList.add('-translate-x-full');
+                });
+            }
+        });
+    </script>
+</body></html>
